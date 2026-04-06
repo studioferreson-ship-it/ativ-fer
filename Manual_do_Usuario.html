@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual do Software: Control Ati Fer 1.0 (Guia Atualizado)</title>
+<style>
+    :root {
+        --primary: #4f46e5;
+        --secondary: #6366f1;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --bg: #f9fafb;
+        --text: #1f2937;
+        --border: #e5e7eb;
+    }
+    body { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: var(--text); max-width: 900px; margin: 0 auto; padding: 3rem 2rem; background: var(--bg); }
+    
+    .header { text-align: center; margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 2px solid var(--border); }
+    .header h1 { color: var(--primary); font-size: 2.2rem; margin-bottom: 0.5rem; }
+    .header .subtitle { color: #6b7280; font-size: 1.1rem; margin-bottom: 0.2rem; }
+    .header .credits { color: var(--text); font-weight: 600; font-size: 1rem; margin-top: 0.5rem; }
+    
+    .toc { background: #fff; padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 3rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+    .toc h4 { margin-top: 0; color: var(--primary); font-weight: 700; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    .toc ul { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .toc a { text-decoration: none; color: var(--text); font-size: 0.9rem; transition: 0.2s; display: flex; align-items: center; gap: 0.5rem; }
+    .toc a:hover { color: var(--primary); transform: translateX(5px); }
+
+    section { background: #fff; padding: 2.5rem; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 2.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    h2 { color: var(--primary); border-left: 6px solid var(--primary); padding-left: 1.2rem; margin-top: 0; font-size: 1.6rem; }
+    h3 { color: #111827; margin-top: 2rem; font-size: 1.3rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+    
+    .role-badge { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-right: 5px; }
+    .role-admin { background: #fee2e2; color: #b91c1c; }
+    .role-editor { background: #e0e7ff; color: #4338ca; }
+    .role-colab { background: #f3f4f6; color: #374151; }
+
+    .status-box { display: flex; align-items: center; gap: 1rem; margin: 1.2rem 0; padding: 1.2rem; border-radius: 10px; background: #f8fafc; border: 1px solid var(--border); font-size: 0.95rem; }
+    .icon-box { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 1.3rem; flex-shrink: 0; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    
+    table { width: 100%; border-collapse: collapse; margin: 2rem 0; font-size: 0.9rem; }
+    th { text-align: left; background: #f8fafc; padding: 14px; border-bottom: 2px solid var(--border); font-weight: 700; }
+    td { padding: 14px; border-bottom: 1px solid var(--border); }
+
+    .tip { background: #f0fdf4; border-left: 5px solid var(--success); padding: 1.2rem; margin: 1.5rem 0; border-radius: 0 10px 10px 0; font-size: 0.92rem; color: #065f46; }
+    .warning-box { background: #fffbeb; border-left: 5px solid var(--warning); padding: 1.2rem; margin: 1.5rem 0; border-radius: 0 10px 10px 0; font-size: 0.92rem; color: #92400e; }
+    .highlight-box { background: #eff6ff; border-left: 5px solid var(--secondary); padding: 1.2rem; margin: 1.5rem 0; border-radius: 0 10px 10px 0; font-size: 0.92rem; color: #1e40af; }
+    
+    code { background: #f1f5f9; padding: 0.2rem 0.5rem; border-radius: 6px; font-family: 'Consolas', monospace; font-size: 0.95em; color: var(--primary); font-weight: 600; }
+    
+    .footer { text-align: center; padding: 3rem 0; border-top: 2px solid var(--border); margin-top: 4rem; color: #64748b; font-size: 0.9rem; }
+    .footer p { margin: 0.3rem 0; }
+
+    @media print {
+        body { padding: 0; background: #fff; }
+        section { border: 1px solid #ccc; box-shadow: none; padding: 1.5rem; page-break-inside: avoid; }
+        .toc, #themeToggle, button { display: none; }
+    }
+    @media (max-width: 600px) {
+        .toc ul { grid-template-columns: 1fr; }
+        body { padding: 1.5rem 1rem; }
+    }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Control Ati Fer 1.0 — Guia do Usuário</h1>
+    <p class="subtitle">Gerado em 24/03/2026</p>
+    <p class="credits">Ferreson Media Group - José Ferreira</p>
+</div>
+
+<div class="toc">
+    <h4>Sumário Estrutural</h4>
+    <ul>
+        <li><a href="#fluxo-acesso">1. Acesso e Sessão</a></li>
+        <li><a href="#papeis">2. Hierarquia de Permissões</a></li>
+        <li><a href="#dashboard">3. Métricas e Dashboards</a></li>
+        <li><a href="#projetos">4. Gestão de Projetos</a></li>
+        <li><a href="#atividades">5. Ciclo das Atividades</a></li>
+        <li><a href="#governanca">6. Fluxo de Ajustes e Feedback</a></li>
+        <li><a href="#tecnico">7. Sincronização e Cloud</a></li>
+    </ul>
+</div>
+
+<section id="fluxo-acesso">
+    <h2>1. Primeiro Acesso e Segurança</h2>
+    <p>O <strong>Control Ati Fer</strong> opera com um sistema de chaves de identificação simplificadas para agilizar o login em dispositivos móveis e desktop.</p>
+    
+    <h3>🔑 Como Identificar-se</h3>
+    <ul>
+        <li><strong>Administrador:</strong> Utilize a chave mestre <code>Admin</code>.</li>
+        <li><strong>Colaboradores:</strong> Devem utilizar o <strong>Apelido</strong> (Chave de Acesso) criado pelo administrador na aba "Equipe".</li>
+    </ul>
+
+    <div class="warning-box">
+        <strong>⚠️ Importante sobre a Sessão:</strong> Por questões de segurança, os dados de login são armazenados apenas durante a guia ativa (<code>sessionStorage</code>). Fechar o navegador encerra o acesso.
+    </div>
+</section>
+
+<section id="papeis">
+    <h2>2. Papéis e Permissões</h2>
+    <p>Defina o nível de acesso correto para cada membro da equipe para proteger a integridade dos prazos e dados.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Funcionalidade</th>
+                <th><span class="role-badge role-admin">Admin</span></th>
+                <th><span class="role-badge role-editor">Editor</span></th>
+                <th><span class="role-badge role-colab">Colaborador</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Criar Projetos/Equipe</td>
+                <td>✅ Total</td>
+                <td>❌ Bloqueado</td>
+                <td>❌ Bloqueado</td>
+            </tr>
+            <tr>
+                <td>Criar/Excluir Atividades</td>
+                <td>✅ Total</td>
+                <td>❌ Bloqueado</td>
+                <td>❌ Bloqueado</td>
+            </tr>
+            <tr>
+                <td>Aprovar Entregas Finalizadas</td>
+                <td>✅ Total</td>
+                <td>❌ Bloqueado</td>
+                <td>❌ Bloqueado</td>
+            </tr>
+            <tr>
+                <td>Solicitar Ajustes (Recusar)</td>
+                <td>✅ Total</td>
+                <td>❌ Bloqueado</td>
+                <td>❌ Bloqueado</td>
+            </tr>
+            <tr>
+                <td>Alterar Status (Andamento)</td>
+                <td>✅ Sim</td>
+                <td>✅ Próprias</td>
+                <td>❌ Bloqueado</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section id="dashboard">
+    <h2>3. Entendendo o Dashboard Analítico</h2>
+    <p>O Dashboard oferece uma visão instantânea da produtividade através de indicadores dinâmicos.</p>
+
+    <div class="status-box">
+        <div class="icon-box" style="background:#e0e7ff; color:#4338ca;"><i class="fas fa-layer-group"></i></div>
+        <div><strong>Total de Atividades:</strong> Volume histórico de tarefas no banco de dados.</div>
+    </div>
+    <div class="status-box" style="border: 1px solid var(--warning); background: #fffcf0;">
+        <div class="icon-box" style="background:#fef3c7; color:#d97706;"><i class="fas fa-bell"></i></div>
+        <div><strong>Aguardando Aprovação:</strong> Indica quantas tarefas o Admin precisa avaliar agora.</div>
+    </div>
+
+    <div class="highlight-box">
+        <strong>💡 Dica de Navegação:</strong> Clique em qualquer card de estatística para abrir o <strong>Painel Lateral de Relatórios</strong>. Ele filtra automaticamente as tarefas daquela categoria.
+    </div>
+</section>
+
+<section id="projetos">
+    <h2>4. Gestão de Projetos e Automocação</h2>
+    <p>Os projetos agora possuem lógica de sincronização inteligente com as suas atividades.</p>
+
+    <h3>📈 Estados do Projeto</h3>
+    <ul>
+        <li><strong>Não Iniciado:</strong> O projeto está no banco, mas nenhuma atividade começou.</li>
+        <li><strong>Em Andamento:</strong> O sistema muda para este status <strong>automaticamente</strong> assim que a primeira tarefa for iniciada por um colaborador.</li>
+        <li><strong>Concluído:</strong> Todas as tarefas foram aprovadas.</li>
+    </ul>
+
+    <div class="warning-box">
+        <strong>⚡ Reset Geral:</strong> Se o administrador alterar manualmente o status de um projeto para <strong>"Não Iniciado"</strong>, o sistema resetará <strong>todas</strong> as atividades vinculadas para o status <strong>"Pendente"</strong>. Útil para revisões completas de cronograma.
+    </div>
+</section>
+
+<section id="governanca">
+    <h2>5. Fluxo de Ajustes e Feedback</h2>
+    <p>Este sistema garante que nenhuma tarefa seja dada como pronta sem a validação técnica do Administrador.</p>
+
+    <h3>🛠️ Quando o Admin solicita ajustes (Recusa):</h3>
+    <ol>
+        <li>O Admin clica em <strong>Recusar</strong> no painel de aprovações.</li>
+        <li>O **Painel Lateral fecha automaticamente** para mostrar o modal de feedback.</li>
+        <li>A tarefa volta para o status "Em Andamento" com uma sinalização especial.</li>
+    </ol>
+
+    <div class="warning-box">
+        <strong>👀 Visão do Editor:</strong> No card da tarefa do Editor, aparecerá uma <strong>BORDA AMARELA</strong> e um box com o título <strong>"AJUSTE SOLICITADO"</strong> contendo as instruções do Admin.
+    </div>
+
+    <div class="tip">
+        <strong>Limpeza Automática:</strong> Assim que o Editor resolve o problema e clica em "Concluir" novamente, o sistema limpa o feedback antigo, deixando o card pronto para uma nova revisão limpa.
+    </div>
+</section>
+
+<section id="tecnico">
+    <h2>6. Cloud, Sincronização e Backup</h2>
+    
+    <h3>☁️ Firebase Firestore</h3>
+    <p>Os dados não ficam presos no seu navegador. Eles são salvos na nuvem em tempo real, permitindo que você acesse do celular ou do computador de forma sincronizada.</p>
+
+    <h3>💾 Importação e Exportação</h3>
+    <p>Utilize os ícones de <strong>Nuvem de Upload/Download</strong> no topo para baixar cópias de segurança em arquivos <code>.json</code>. Isso garante que você tenha um histórico offline de toda a operação.</p>
+</section>
+
+<div class="footer">
+    <p>Control Ati Fer 1.0 — Guia do Usuário — Gerado em 24/03/2026</p>
+    <p><strong>Ferreson Media Group - José Ferreira</strong></p>
+    <p>Todos os Direitos Reservados &copy; 2026</p>
+</div>
+
+</body>
+</html>
